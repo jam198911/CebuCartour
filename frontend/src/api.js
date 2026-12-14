@@ -118,6 +118,7 @@ export const api = {
   users: {
     getAll:   ()        => apiFetch('/users?limit=200').then(r => r.data ?? []),
     list: (params = {}) => apiFetch('/users?' + new URLSearchParams(params)),
+    getPublicVendors: () => apiFetch('/users/public-vendors'),
 
     getById: (id) => apiFetch(`/users/${id}`),
 

@@ -419,7 +419,6 @@
   @keyframes slideIn { from { transform:translateY(100px); opacity:0; } to { transform:translateY(0); opacity:1; } }
 
   /* AUTH */
-  .auth-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--ocean), var(--teal)); padding:2rem; padding-top:80px; }
   .auth-card h2 { font-size:2rem; margin-bottom:0.5rem; }
   .auth-card p { color:var(--muted); margin-bottom:2rem; }
   .auth-tabs { display:flex; gap:0; margin-bottom:2rem; border-bottom:2px solid var(--border); }
@@ -440,8 +439,8 @@
   .footer { background:var(--ink); color:rgba(255,255,255,0.7); padding:3rem 2rem; }
   .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2rem; max-width:1200px; margin:0 auto 2rem; }
   .footer-brand { font-family:'Playfair Display',serif; color:#fff; font-size:1.4rem; margin-bottom:1rem; }
-  .footer h4 { color:#fff; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:1rem; }
-  .footer a { display:block; color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; cursor:pointer; transition:color .2s; }
+  .footer h4 { color:#fff; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:1rem; text-align:left; }
+  .footer a { display:block; color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; cursor:pointer; transition:color .2s; text-align:left; }
   .footer a:hover { color:#fff; }
   .footer-bottom { max-width:1200px; margin:0 auto; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1); font-size:0.85rem; text-align:center; }
 

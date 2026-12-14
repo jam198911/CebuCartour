@@ -185,7 +185,7 @@ export default function Home({ goTo, cars, tours, setModal, openBooking, users =
         <div className="hero-caption"><i className="fa-solid fa-location-dot"></i> {slides[slide]?.label}</div>
 
         <div className="hero-content">
-          <h1>Experience <em>Cebu</em><br/>Like Never Before</h1>
+          <h1>JAM BALBUENA <em>Cebu</em><br/>Like Never Before</h1>
           <p>Pristine beaches, crystal waterfalls, and rich heritage await. Premium car rentals and curated tour packages across Cebu — all in one place.</p>
 
           <div className="hero-btns">

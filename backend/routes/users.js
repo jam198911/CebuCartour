@@ -163,6 +163,20 @@ router.get('/me', verifyToken, async (req, res) => {
   }
 });
 
+// ─── GET /public-vendors — no auth, display info only ───────────────────────
+
+router.get('/public-vendors', async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      `SELECT id, name, company, profilePhoto FROM users WHERE role = 'vendor' AND status = 'active'`
+    );
+    res.json({ data: rows });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 // ─── GET / ───────────────────────────────────────────────────────────────────
 
 router.get('/', verifyToken, async (req, res) => {

@@ -40,8 +40,13 @@ export default function AboutPage({ teamMembers = [] }) {
           <div style={{display:"inline-flex",alignItems:"center",gap:"0.5rem",
             background:"rgba(255,255,255,0.15)",border:"1px solid rgba(255,255,255,0.25)",
             borderRadius:50,padding:"0.3rem 1rem",fontSize:"0.78rem",fontWeight:700,
-            color:"rgba(255,255,255,0.9)",marginBottom:"1.4rem",backdropFilter:"blur(6px)"}}>
+            color:"rgba(255,255,255,0.9)",marginBottom:"1.2rem",backdropFilter:"blur(6px)"}}>
             <i className="fa-solid fa-location-dot"/> Based in Cebu, Philippines
+          </div>
+          <div style={{color:"var(--sand)",fontFamily:"'Playfair Display',serif",
+            fontSize:"clamp(1rem,2vw,1.25rem)",fontWeight:700,letterSpacing:".06em",
+            textTransform:"uppercase",marginBottom:"0.6rem"}}>
+            CebuCarTour
           </div>
           <h1 style={{color:"#fff",fontFamily:"'Playfair Display',serif",
             fontSize:"clamp(2.2rem,5vw,3.6rem)",fontWeight:900,lineHeight:1.1,marginBottom:"1.2rem"}}>
@@ -136,10 +141,11 @@ export default function AboutPage({ teamMembers = [] }) {
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:"1.2rem"}}>
             {VALUES.map(v => (
               <div key={v.title} style={{background:"rgba(255,255,255,0.1)",borderRadius:20,
-                padding:"1.8rem",border:"1px solid rgba(255,255,255,0.18)",backdropFilter:"blur(8px)"}}>
+                padding:"1.8rem",border:"1px solid rgba(255,255,255,0.18)",backdropFilter:"blur(8px)",
+                textAlign:"center"}}>
                 <div style={{width:52,height:52,borderRadius:16,background:v.bg,
                   display:"flex",alignItems:"center",justifyContent:"center",
-                  fontSize:"1.4rem",color:v.color,marginBottom:"1rem"}}>
+                  fontSize:"1.4rem",color:v.color,marginBottom:"1rem",margin:"0 auto 1rem"}}>
                   <i className={v.icon}/>
                 </div>
                 <h3 style={{color:"#fff",fontFamily:"'DM Sans',sans-serif",fontWeight:800,
@@ -470,8 +476,11 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand"><i className="fa-solid fa-car"/> CebuCarTour</div>
-          <p style={{fontSize:"0.9rem",lineHeight:"1.7",maxWidth:"300px"}}>Your gateway to the best car rentals and tour packages in Central Visayas, Philippines.</p>
+          <div style={{marginBottom:"1rem"}}>
+            <img src="/logo-footer.png" alt="CebuCarTour"
+              style={{height:44,width:"auto",display:"block"}} />
+          </div>
+          <p style={{fontSize:"0.9rem",lineHeight:"1.7",maxWidth:"300px",textAlign:"left"}}>Your gateway to the best car rentals and tour packages in Central Visayas, Philippines.</p>
         </div>
         <div>
           <h4>Services</h4>

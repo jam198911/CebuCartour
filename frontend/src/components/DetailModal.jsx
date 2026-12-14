@@ -42,21 +42,6 @@ export default function DetailModal({ item, onClose, openBooking, users = [] }) 
               <div className="card-loc">
                 <i className="fa-solid fa-location-dot"/> {item.location}
               </div>
-              {vendor && (
-                <div style={{display:"flex",alignItems:"center",gap:"0.4rem",marginTop:"0.35rem"}}>
-                  <div style={{width:20,height:20,borderRadius:"50%",overflow:"hidden",flexShrink:0,border:"1px solid var(--border)"}}>
-                    {vendor.profilePhoto
-                      ? <img src={vendor.profilePhoto} alt={vendor.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
-                      : <div style={{width:"100%",height:"100%",background:"linear-gradient(135deg,var(--ocean),var(--teal))",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6rem",color:"#fff"}}>
-                          <i className="fa-solid fa-building"/>
-                        </div>
-                    }
-                  </div>
-                  <span style={{fontSize:"0.78rem",color:"var(--muted)",fontWeight:600}}>
-                    {vendor.company || vendor.name}
-                  </span>
-                </div>
-              )}
             </div>
             <div className="modal-price-col">
               <div className="modal-price">{fmtPeso(item.price)}</div>
@@ -64,6 +49,23 @@ export default function DetailModal({ item, onClose, openBooking, users = [] }) 
               <div style={{marginTop:"0.35rem"}}><Stars rating={item.rating} /></div>
             </div>
           </div>
+
+          {/* Vendor row — full width so it never gets squeezed on mobile */}
+          {vendor && (
+            <div style={{display:"flex",alignItems:"center",gap:"0.5rem",marginTop:"0.4rem",marginBottom:"0.1rem"}}>
+              <div style={{width:22,height:22,borderRadius:"50%",overflow:"hidden",flexShrink:0,border:"1px solid var(--border)"}}>
+                {vendor.profilePhoto
+                  ? <img src={vendor.profilePhoto} alt={vendor.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                  : <div style={{width:"100%",height:"100%",background:"linear-gradient(135deg,var(--ocean),var(--teal))",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6rem",color:"#fff"}}>
+                      <i className="fa-solid fa-building"/>
+                    </div>
+                }
+              </div>
+              <span style={{fontSize:"0.8rem",color:"var(--muted)",fontWeight:600,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
+                {vendor.company || vendor.name}
+              </span>
+            </div>
+          )}
 
           {/* Meta grid */}
           <div className="modal-meta">

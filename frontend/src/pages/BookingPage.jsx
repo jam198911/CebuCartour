@@ -93,7 +93,7 @@ export default function BookingPage({ item, user, onBook, goTo, serviceFee = 5, 
   // Guest details
   const [form, setForm] = useState({
     name: user?.name || "", email: user?.email || "",
-    phone: "", pickup: "", guests: 1, notes: ""
+    phone: "", pickup: "", guests: "", notes: ""
   });
 
   // Payment
@@ -112,13 +112,15 @@ export default function BookingPage({ item, user, onBook, goTo, serviceFee = 5, 
 
   const isCar    = item.itemType === "car";
   const isPerVan = !isCar && item.pricingType === "per_van";
+  const price    = Number(item.price) || 0;
   const days = startDate && endDate ? Math.max(1, Math.round((endDate - startDate) / 86400000)) : startDate ? 1 : 0;
+  const guestCount = Math.max(1, Number(form.guests) || 1);
   const subtotal = isCar
-    ? item.price * Math.max(days, 1)
+    ? price * Math.max(days, 1)
     : isPerVan
-      ? item.price                        // flat group/package rate
-      : item.price * form.guests;         // per-person × guests
-  const serviceF = Math.round(subtotal * (serviceFee / 100));
+      ? price * 1                         // flat group/package rate (force number)
+      : price * guestCount;               // per-person × guests
+  const serviceF = Math.round(subtotal * (Number(serviceFee) || 5) / 100);
   const total = subtotal + serviceF;
   const fmtDate = (d) => d ? d.toLocaleDateString("en-PH",{weekday:"short",month:"short",day:"numeric",year:"numeric"}) : "—";
 
@@ -133,9 +135,9 @@ export default function BookingPage({ item, user, onBook, goTo, serviceFee = 5, 
 
   const canNextSchedule = startDate && pickTime;
   const maxGuests = item.groupSize || 20;
-  const guestsOverLimit = !isCar && form.guests > maxGuests;
+  const guestsOverLimit = !isCar && Number(form.guests) > maxGuests;
   const phoneValid = /^09\d{9}$/.test(form.phone);
-  const canNextDetails = form.name && form.email && phoneValid && form.pickup && !guestsOverLimit;
+  const canNextDetails = form.name && form.email && phoneValid && form.pickup && !guestsOverLimit && (!isCar ? Number(form.guests) >= 1 : true);
   const canNextPayment = proofFile || payMethod === "cash";
 
   const handleFinalSubmit = async () => {
@@ -149,7 +151,7 @@ export default function BookingPage({ item, user, onBook, goTo, serviceFee = 5, 
       name: form.name, email: form.email, phone: form.phone,
       date: startDate?.toISOString().split("T")[0] || "",
       returnDate: endDate?.toISOString().split("T")[0] || startDate?.toISOString().split("T")[0] || "",
-      pickup: form.pickup, guests: form.guests, notes: form.notes,
+      pickup: form.pickup, guests: guestCount, notes: form.notes,
       pickTime, dropTime, total, payment: payMethod,
     };
     if (proofFile) {
@@ -337,11 +339,9 @@ export default function BookingPage({ item, user, onBook, goTo, serviceFee = 5, 
               min={1}
               max={maxGuests}
               value={form.guests}
+              placeholder="0"
               style={guestsOverLimit ? {border:"2px solid #EF4444",background:"#FFF5F5"} : {}}
-              onChange={e => {
-                const val = Math.max(1, +e.target.value);
-                setForm(f => ({...f, guests: val}));
-              }}
+              onChange={e => setForm(f => ({...f, guests: e.target.value}))}
             />
             {guestsOverLimit && (
               <div style={{marginTop:"0.4rem",fontSize:"0.8rem",color:"#DC2626",display:"flex",alignItems:"center",gap:"0.35rem"}}>

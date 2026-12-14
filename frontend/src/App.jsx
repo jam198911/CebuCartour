@@ -93,16 +93,18 @@ export default function App() {
     api.cars.getAll().then(setCars).catch(() => {});
     api.tours.getAll().then(setTours).catch(() => {});
     api.destinations.getAll().then(setDestinations).catch(() => {});
-    api.settings.getServiceFee().then(f => setServiceFee(f.fee ?? 5)).catch(() => {});
+    api.settings.getServiceFee().then(f => setServiceFee(f.fee > 0 ? f.fee : 5)).catch(() => {});
     api.settings.getTeamMembers().then(r => { if (r.members?.length) setTeamMembers(r.members); }).catch(() => {});
-
-    // Protected data — only fetch when a session is active
     if (token) {
+      // Logged-in: fetch full user list (includes company names) + bookings
       const userParams = forRole === 'admin'
         ? { limit: 200 }
         : { role: 'vendor', status: 'active', limit: 100 };
       api.users.list(userParams).then(r => setUsers(r.data ?? [])).catch(() => {});
       api.bookings.getAll().then(setBookings).catch(() => {});
+    } else {
+      // Logged-out: fetch public vendor info so modal can show company names
+      api.users.getPublicVendors().then(r => setUsers(r.data ?? [])).catch(() => {});
     }
   };
 

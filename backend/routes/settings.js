@@ -18,7 +18,7 @@ router.get('/service-fee', async (req, res) => {
     );
 
     if (rows.length === 0) {
-      return res.json({ fee: 0 });
+      return res.json({ fee: 5 });
     }
 
     res.json({ fee: Number(rows[0].value) });
